@@ -1,0 +1,152 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager App</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        input{
+            width:95%;
+            padding:10px;
+            margin:5px 0;
+        }
+
+        button{
+            padding:8px;
+            margin:3px;
+            cursor:pointer;
+        }
+
+        .add-btn{
+            background:green;
+            color:white;
+            border:none;
+        }
+
+        .edit-btn{
+            background:orange;
+            color:white;
+            border:none;
+        }
+
+        .delete-btn{
+            background:red;
+            color:white;
+            border:none;
+        }
+
+        li{
+            list-style:none;
+            background:#eee;
+            padding:10px;
+            margin:5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Contact Manager</h1>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+
+    <button class="add-btn" onclick="addContact()">Add Contact</button>
+
+    <h3>Contact List</h3>
+    <ul id="contactList"></ul>
+</div>
+
+<script>
+let contacts = [];
+
+function addContact(){
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    if(name==="" || phone===""){
+        alert("Please enter all details");
+        return;
+    }
+
+    contacts.push({
+        name:name,
+        phone:phone
+    });
+
+    displayContacts();
+
+    document.getElementById("name").value="";
+    document.getElementById("phone").value="";
+}
+
+function displayContacts(){
+
+    let list=document.getElementById("contactList");
+    list.innerHTML="";
+
+    contacts.forEach((contact,index)=>{
+
+        list.innerHTML += `
+        <li>
+            <b>${contact.name}</b> - ${contact.phone}
+
+            <button class="edit-btn"
+            onclick="editContact(${index})">
+            Edit
+            </button>
+
+            <button class="delete-btn"
+            onclick="deleteContact(${index})">
+            Delete
+            </button>
+        </li>
+        `;
+    });
+}
+
+function editContact(index){
+
+    let newName =
+    prompt("Enter New Name",
+    contacts[index].name);
+
+    let newPhone =
+    prompt("Enter New Phone",
+    contacts[index].phone);
+
+    if(newName && newPhone){
+        contacts[index].name = newName;
+        contacts[index].phone = newPhone;
+        displayContacts();
+    }
+}
+
+function deleteContact(index){
+
+    if(confirm("Delete this contact?")){
+        contacts.splice(index,1);
+        displayContacts();
+    }
+}
+</script>
+
+</body>
+</html>
